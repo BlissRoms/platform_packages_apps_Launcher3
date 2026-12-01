@@ -324,11 +324,12 @@ public class InvariantDeviceProfile {
         };
         prefs.addListener(mPrefListener, FIXED_LANDSCAPE_MODE, ENABLE_TWOLINE_ALLAPPS_TOGGLE,
                 SHOW_HOTSEAT_QSB, ALLAPPS_THEMED_ICONS, DRAWER_OPEN_KEYBOARD,
-                SHOW_DESKTOP_LABELS, SHOW_DRAWER_LABELS, NOTIFICATION_BADGE_COUNTS);
+                SHOW_DESKTOP_LABELS, SHOW_DRAWER_LABELS, NOTIFICATION_BADGE_COUNTS,
+                WORKSPACE_ITEMS_LABEL_HIDDEN);
         lifeCycle.addCloseable(() -> prefs.removeListener(mPrefListener,
                 FIXED_LANDSCAPE_MODE, ENABLE_TWOLINE_ALLAPPS_TOGGLE, SHOW_HOTSEAT_QSB,
                 ALLAPPS_THEMED_ICONS, DRAWER_OPEN_KEYBOARD, SHOW_DESKTOP_LABELS,
-                SHOW_DRAWER_LABELS, NOTIFICATION_BADGE_COUNTS));
+                SHOW_DRAWER_LABELS, NOTIFICATION_BADGE_COUNTS, WORKSPACE_ITEMS_LABEL_HIDDEN));
 
         SimpleBroadcastReceiver localeReceiver = new SimpleBroadcastReceiver(context,
                 mMainExecutor, i -> onConfigChanged());
